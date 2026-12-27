@@ -564,7 +564,7 @@ policies:
       rework it until it is true as written. Precision inside a claim is not
       hedging: "can" where "will" would be false, a named source, who was
       studied, a number's scope.
-    evidence: {grade: folk, note: "Rules tried on 2026-12-27 on the published English text of one publication (about 280,000 words, listings included). Most hits were disclaimers about evidence; the false alarms were negative facts that were the point of the sentence. The paragraph question raised no violation on five other published articles and on a draft edited to remove hedging."}
+    evidence: {grade: folk, note: "Rules tried on 2026-12-27 on the published English text of one publication (about 280,000 words, listings included). Most hits were disclaimers about evidence; the false alarms were negative facts that were the point of the sentence. The paragraph question raised no violation on four published articles and on a draft edited to remove hedging."}
     detectors:
       - id: evidence-was-not-about
         lane: rules
