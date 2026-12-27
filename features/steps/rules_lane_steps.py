@@ -202,3 +202,9 @@ def step_complying_examples(context):
 @then('the command output lists "{name}"')
 def step_output_lists(context, name):
     assert re.search(rf"^{re.escape(name)}\b", context.cli.stdout, re.M), context.cli.stdout
+
+
+@then('the "{policy_id}" excerpts are:')
+def step_policy_excerpts(context, policy_id):
+    excerpts = [finding["excerpt"] for finding in _findings(context, policy_id)]
+    assert excerpts == [row["excerpt"] for row in context.table], excerpts

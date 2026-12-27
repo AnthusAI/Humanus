@@ -260,8 +260,12 @@ source with nothing to compare it are all refused.
   `passive_voice` also ignores a passive clause inside a quotation when the
   rest of the sentence is not passive. The classifier lane still reads quotations.
 - **Starter packs** (`humanus pack builtin <name>`):
-  - `ai-writing-tells`: 24 policies adapted from
+  - `ai-writing-tells`: 25 policies, most of them adapted from
     [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) (MIT).
+    `hedging` treats a sentence that steps outside the argument to qualify or
+    disclaim the evidence as a mistake, and asks for the claim to be reworked
+    until it is true as written. Its rules catch the common forms; one Jev
+    question for each paragraph catches the rest.
   - `asd-ste100`: ASD-STE100 Simplified Technical English. The official
     dictionary is licensed by ASD, so the pack ships a small seed of
     unapproved words, nouns and one-meaning words; extend them with yours.

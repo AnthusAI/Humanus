@@ -80,3 +80,5 @@ follow the Real Academia Española (Diccionario de la lengua española,
 Diccionario panhispánico de dudas, Nueva gramática de la lengua española) and
 Fundéu RAE recommendations. No text was copied from those sources beyond the
 short words and phrases the rules look for.
+
+The `hedging` policy in `ai-writing-tells` was written for Humanus.
