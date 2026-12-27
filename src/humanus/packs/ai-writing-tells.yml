@@ -550,15 +550,108 @@ policies:
     rewriteGuidance: >-
       Delete the padding and keep the clause that follows it.
 
-  - id: hedge-stacking
+  - id: hedging
     version: 1
+    title: Hedging
+    severity: warn
+    tags: [structure, clarity]
+    guidance: >-
+      Copy exists to carry a message and persuade a reader of it. A sentence
+      that steps outside the argument to qualify, disclaim or apologize for the
+      evidence ("Neither study was about a crisis", "None of this proves", "What
+      the study can't show") spends the reader's attention on something that is
+      not the message. A claim that needs a clarification is the wrong claim:
+      rework it until it is true as written. Precision inside a claim is not
+      hedging: "can" where "will" would be false, a named source, who was
+      studied, a number's scope.
+    evidence: {grade: folk, note: "Rules tried on 2026-12-27 on the published English text of one publication (about 280,000 words, listings included). Most hits were disclaimers about evidence; the false alarms were negative facts that were the point of the sentence. The paragraph question raised no violation on five other published articles and on a draft edited to remove hedging."}
+    detectors:
+      - id: evidence-was-not-about
+        lane: rules
+        kind: regex
+        pattern: '\b(?:neither|no|none\s+of\s+(?:the|these|those))\s+(?:stud(?:y|ies)|papers?|preprints?|experiments?|trials?|tests?|surveys?|findings?|figures|benchmarks?)\s+(?:was|were|is|are|looked|measured|tested|covered|examined|involved)\b'
+        ignoreCase: true
+        message: This says what the evidence was not about. Say what it shows, or change the claim it is protecting.
+      - id: evidence-does-not-show
+        lane: rules
+        kind: regex
+        pattern: '(?<!passing )\b(?:the|this|that|these|those|its|their|our|both|such)\s+(?:[\w’''-]+\s+){0,2}?(?:stud(?:y|ies)|papers?|preprints?|experiments?|trials?|tests?|surveys?|reporting|results?|findings?|data|evidence|figures|numbers|counts|totals|research|benchmarks?)(?:\s+(?:do|does|did|can|could)(?:\s+not|n[''’]t)|\s+cannot)\s+(?:yet\s+|necessarily\s+|by\s+(?:itself|themselves)\s+)?(?:prove|establish|show|settle|demonstrate|isolate|tell\s+us|say\s+(?:whether|how|why))\b'
+        ignoreCase: true
+        message: This says what the evidence does not show. Say what it does show, or change the claim it is protecting.
+      - id: it-does-not-prove
+        lane: rules
+        kind: regex
+        pattern: '(?:^|(?<=[.!?;]\s)|(?<=,\sand\s))(?:it|this|that|they|these|those)(?:\s+(?:do|does|did|can)(?:\s+not|n[''’]t)|\s+cannot)\s+(?:yet\s+|necessarily\s+|by\s+(?:itself|themselves)\s+)?(?:prove|establish|show|demonstrate)\b'
+        ignoreCase: true
+        message: This takes back part of what was just said. Rework the claim so it is true as written.
+      - id: none-of-this-shows
+        lane: rules
+        kind: regex
+        pattern: '\b(?:none\s+of\s+(?:this|that|it|these|them|those)|neither(?:\s+of\s+(?:them|these|those))?)\s+(?:proves?|proved|shows?|showed|establish(?:es|ed)?|settles?|settled|means)\b|\bno\s+(?:stud(?:y|ies)|research|evidence|experiments?|trials?)\s+(?:(?:has|have)\s+(?:yet\s+)?(?:shown|proved|proven|established|demonstrated)|(?:yet\s+)?(?:shows?|proves?|establishes)|can\s+(?:show|prove|explain|settle|say))\b'
+        ignoreCase: true
+        message: This takes back part of what was just said. Rework the claim so it is true as written.
+      - id: limits-heading
+        lane: rules
+        kind: regex
+        blocks: [heading]
+        pattern: '^(?:what|where)\s+(?:the|this|these|those)\s+(?:[\w’''-]+\s+)?(?:stud(?:y|ies)|papers?|experiments?|tests?|surveys?|findings?|data|evidence|figures|numbers|research)\s+(?:cannot|can[''’]t|do(?:es)?\s+not|do(?:es)?n[''’]t)\b.*|^(?:limits|limitations|caveats)(?:\s+(?:of|and|to)\b.*)?$'
+        ignoreCase: true
+        message: A section about what the evidence cannot show argues against the piece. Move the scope into the claims themselves.
+      - id: stock-hedges
+        lane: rules
+        kind: regex
+        pattern: '\bto\s+be\s+(?:clear|fair|sure),|\bin\s+fairness,|\badmittedly\b|\bgrain\s+of\s+salt\b|\bmore\s+research\s+is\s+needed\b|\b(?:critics|skeptics|sceptics)\s+(?:will|may|might|could)\s+(?:say|argue|object)\b|\bcorrelation\s+(?:is\s+not|isn[''’]t|does\s+not|doesn[''’]t)\b|\b(?:should|must)\s+be\s+(?:read|taken|treated|interpreted)\s+with\s+(?:care|caution)\b|\b(?:one|an?|some)\s+(?:important\s+|big\s+|key\s+)?caveats?\s*(?::|is\b|applies\b|apply\b)'
+        ignoreCase: true
+      - id: steps-outside-the-argument
+        lane: classifier
+        scope: paragraph
+        question:
+          type: noul
+          instructions: >-
+            Does this paragraph contain a sentence that steps outside the
+            argument to qualify, disclaim, limit or apologize for the evidence
+            or for a claim made nearby? Examples are saying what a study was not
+            about, what a finding does not show or prove, why a result might be
+            wrong, that a claim should be read with caution, or that the case is
+            weaker than it sounds.
+          criteria:
+            "true": At least one sentence is there to protect or weaken the writer's own claims or evidence. Removing it would lose no fact about the subject.
+            "false": >-
+              Every sentence states something about the subject, even when that is
+              negative, limited or uncertain. Naming a source, saying who was
+              studied, giving a number's scope, writing "can" or "may" inside a
+              claim, reporting what someone declined to say or disputes, and
+              correcting a belief readers hold are all statements about the
+              subject.
+        violation: {answer: "yes"}
+        threshold: 0.8
+        reviewAt: 0.6
+    examples:
+      violates:
+        - "Neither study was about a mental health crisis."
+        - "None of this shows that the tool will work everywhere."
+        - "To be fair, more research is needed before anyone can be certain."
+        - "The findings do not prove that the design caused the crash."
+      complies:
+        - "In both studies, the assistant gave worse medical answers as the chat went on."
+        - "The tool can miss a forged signature."
+        - "The company declined to say how many customers were affected."
+        - "The new rule doesn't mean an office has to wait to ask questions."
+    rewriteGuidance: >-
+      Do not just delete the disclaimer. Check whether the claim it protects is
+      true as written. If it is, delete the disclaimer. If it is not, rewrite
+      the claim until it is: narrow it, say who was studied inside the
+      sentence, use evidence that fits, or cut it. Never leave an overclaim
+      behind, and never add a certainty the source does not support.
+
+  - id: hedge-stacking
+    version: 2
     title: Stacked hedges
     severity: info
     tags: [clarity]
     guidance: >-
-      One qualifier is honest; two in a row ("could potentially", "may
-      eventually") cancel each other out. Keep the one that matches the
-      writer's actual confidence.
+      Two qualifiers in a row ("could potentially", "may eventually") cancel
+      each other out. Use the one word that makes the claim true.
     detectors:
       - id: modal-plus-hedge
         lane: rules

@@ -105,6 +105,27 @@ Feature: Deterministic rules lane
     And every policy's violating examples produce a finding for that policy
     And no policy's complying examples produce any finding
 
+  Scenario: The starter pack flags sentences that disclaim the evidence and leaves precise claims alone
+    Given the built-in policy pack "ai-writing-tells" is loaded
+    When the document is checked with the built-in pack:
+      """
+      ## What the study can't show
+
+      Neither study was about a mental health crisis. They show the general weakness.
+
+      None of this proves that the tool fails everywhere. No study has shown that with real people.
+
+      A chatbot can give worse advice as a chat goes on. The company declined to say how often that happens.
+
+      In a test of 40 nurses, the tool missed one warning sign in five. A small sample doesn't mean a small problem.
+      """
+    Then the "hedging" excerpts are:
+      | excerpt                   |
+      | What the study can't show |
+      | Neither study was         |
+      | None of this proves       |
+      | No study has shown        |
+
   Scenario: List the built-in starter packs from the command line
     When I run the humanus command "pack builtin"
     Then the command succeeds
