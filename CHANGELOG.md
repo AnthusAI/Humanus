@@ -1,6 +1,32 @@
 # CHANGELOG
 
 
+## v0.43.0 (2026-12-27)
+
+### Documentation
+
+- Correct the count in the hedging policy's evidence note
+  ([`0cfecf4`](https://github.com/AnthusAI/Humanus/commit/0cfecf4d70ccb0bb1ea8454e30052258ae9bf6ac))
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+Claude-Session: https://claude.ai/code/session_01Ho1pa7ZKmMWmpuQpxd4Ujt
+
+### Features
+
+- Hedging is a policy in the AI-writing tells pack
+  ([`adf2832`](https://github.com/AnthusAI/Humanus/commit/adf2832f06142f4b85d6e504cebd09269d339afc))
+
+A sentence that steps outside the argument to qualify or disclaim the evidence is a mistake: the
+  claim should be reworked until it is true as written. Rules catch the common forms, and one
+  paragraph question for the decision model catches the rest. Stacked hedges no longer say that one
+  qualifier is honest.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+Claude-Session: https://claude.ai/code/session_01Ho1pa7ZKmMWmpuQpxd4Ujt
+
+
 ## v0.42.2 (2026-11-17)
 
 ### Bug Fixes
